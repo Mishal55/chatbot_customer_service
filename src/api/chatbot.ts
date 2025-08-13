@@ -10,6 +10,7 @@ export async function sendMessageToOpenRouter(
   model: string = "mistralai/mistral-7b-instruct"
 ): Promise<string> {
   const apiKey = import.meta.env.VITE_OPENROUTER_API_KEY;
+  const url = import.meta.env.VITE_API_URL; // ✅ Safe
 
   if (!apiKey) {
     throw new Error("OpenRouter API key is missing in .env file");
@@ -36,3 +37,4 @@ export async function sendMessageToOpenRouter(
   const reply = data.choices?.[0]?.message?.content;
   return reply || "No response from assistant.";
 }
+
